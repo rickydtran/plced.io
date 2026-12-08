@@ -22,9 +22,6 @@
 <link rel="icon" href="brand/plced-icon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/plced-icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="brand/plced-icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
   :root {
     --ink: #111418;
@@ -35,7 +32,6 @@
     --bg: var(--paper);
     --fg: var(--ink);
     --muted: var(--slate);
-    --rule: #E2E0D9;
     /* Signal green is too light for small text on Paper, so labels use a darker step of it. */
     --accent-text: #0B7A50;
   }
@@ -44,7 +40,6 @@
       --bg: var(--ink);
       --fg: var(--paper);
       --muted: #A1A8B2;
-      --rule: #262B31;
       --accent-text: #3CC48E;
     }
   }
@@ -72,8 +67,8 @@
 
   header h1 img {
     width: min(100%, 480px);
-    /* The wordmark SVG's viewBox pads the glyphs by 164/15589 of its width; shift it so the P lines up with the text below. */
-    transform: translateX(-1.05%);
+    /* The P's ink starts (164 viewBox padding + 196 glyph side bearing)/15589 into the wordmark; shift it so the P stem lines up with the text below. */
+    transform: translateX(-2.31%);
   }
   .lede {
     margin-top: clamp(28px, 5vw, 40px);
@@ -123,14 +118,6 @@
   .mail:hover { color: var(--accent-text); }
   .mail:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 2px; }
   .where { margin-top: 14px; color: var(--muted); }
-
-  footer {
-    margin-top: clamp(96px, 14vw, 144px);
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-    font-size: 14px;
-    color: var(--muted);
-  }
 </style>
 </head>
 <body>
@@ -169,8 +156,6 @@
     <a class="mail" href="mailto:ricky@plced.io">ricky@plced.io</a>
     <p class="where">Dallas, Texas</p>
   </section>
-
-  <footer>PLCED.IO LLC</footer>
 </main>
 </body>
 </html>

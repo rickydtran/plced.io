@@ -1,7 +1,7 @@
 # plced.io
 
-Static placeholder site for plced.io, served by GitHub Pages from the repository root.
-The root `index.html` is a minimal "coming soon" page showing the wordmark.
+Static site for plced.io, served by GitHub Pages from the repository root.
+The root `index.html` is the one-page company site (services, who it is for, about, and contact), with all CSS inline and no JavaScript.
 `wednesday/index.html` is an unlinked easter egg with inline CSS and JavaScript that counts down to the next Wednesday in the visitor's local time and celebrates with a frog on Wednesday.
 Logo and icon files live in `brand/`; see [brand/README.md](brand/README.md).
 There is no build step.

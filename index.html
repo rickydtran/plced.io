@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLCED.IO</title>
-<meta name="description" content="PLCED.IO is an engineering consultancy in the Dallas, Texas area doing FPGA, firmware, networking and systems work for small-satellite, space and defense startups.">
+<meta name="description" content="PLCED.IO does FPGA, firmware and systems engineering for space and defense startups, from the Dallas, Texas area.">
 <meta property="og:title" content="PLCED.IO">
-<meta property="og:description" content="FPGA, firmware, networking and systems engineering for small-satellite, space and defense startups.">
+<meta property="og:description" content="FPGA, firmware and systems engineering for space and defense startups.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plced.io/">
 <meta property="og:site_name" content="PLCED.IO">
@@ -19,9 +19,9 @@
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://plced.io/">
-<link rel="icon" href="/brand/plced-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/brand/plced-icon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/brand/plced-icon-180.png">
+<link rel="icon" href="brand/plced-icon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/plced-icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/plced-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -36,8 +36,7 @@
     --fg: var(--ink);
     --muted: var(--slate);
     --rule: #E2E0D9;
-    --card: #FFFFFF;
-    /* Signal green is too light for small text on Paper, so links and labels use a darker step of it. */
+    /* Signal green is too light for small text on Paper, so labels use a darker step of it. */
     --accent-text: #0B7A50;
   }
   @media (prefers-color-scheme: dark) {
@@ -46,289 +45,132 @@
       --fg: var(--paper);
       --muted: #A1A8B2;
       --rule: #262B31;
-      --card: #181C21;
       --accent-text: #3CC48E;
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
     font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  p { margin: 0; }
-  h1, h2, h3 { margin: 0; }
+  p, h1, h2, h3, ul { margin: 0; }
 
-  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  @media (max-width: 480px) { .wrap { padding: 0 20px; } }
-
-  /* Header */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
-    backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--rule);
+  main {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: clamp(80px, 16vh, 168px) 24px clamp(64px, 12vh, 120px);
   }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-  .site-header .brand img { width: 132px; }
-  .site-header nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
-  .site-header nav a { text-decoration: none; color: var(--muted); }
-  .site-header nav a:hover { color: var(--fg); }
-  .site-header nav .cta { color: var(--fg); }
-  @media (max-width: 640px) { .site-header nav .section-link { display: none; } }
 
-  /* Hero */
-  .hero { padding: clamp(72px, 13vw, 148px) 0 clamp(64px, 10vw, 112px); }
-  .hero h1 { margin-bottom: clamp(28px, 4vw, 40px); }
-  /* The wordmark SVG's viewBox pads the glyphs by 164/15589 of its width; shift it so the P lines up with the text below. */
-  .hero h1 img { width: min(100%, 560px); transform: translateX(-1.05%); }
-  .hero .lede {
-    max-width: 30ch;
-    font-size: clamp(26px, 3.6vw, 38px);
-    line-height: 1.25;
+  header h1 img {
+    width: min(100%, 480px);
+    /* The wordmark SVG's viewBox pads the glyphs by 164/15589 of its width; shift it so the P lines up with the text below. */
+    transform: translateX(-1.05%);
+  }
+  .lede {
+    margin-top: clamp(28px, 5vw, 40px);
+    font-size: clamp(22px, 3.2vw, 28px);
+    line-height: 1.3;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
-  .hero .sub { max-width: 56ch; margin-top: 20px; color: var(--muted); font-size: clamp(17px, 1.8vw, 19px); }
-  .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 22px;
-    border-radius: 6px;
-    background: var(--fg);
-    color: var(--bg);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .button:hover { background: var(--signal); color: #FFFFFF; }
-  .button svg { width: 14px; height: 14px; }
-  .hero .where { font-size: 15px; color: var(--muted); }
 
-  /* Sections */
-  section.block { padding: clamp(64px, 9vw, 104px) 0; border-top: 1px solid var(--rule); }
-  .eyebrow {
+  section { margin-top: clamp(72px, 12vw, 112px); }
+  h2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--accent-text);
   }
-  .eyebrow::before {
+  h2::before {
     content: "";
     width: 14px;
     height: 8px;
     background: var(--signal);
-    /* Same open chevron as the wordmark's A, drawn pointing up. */
+    /* Same open chevron as the wordmark's A. */
     clip-path: polygon(0 100%, 50% 0, 100% 100%, 79% 100%, 50% 42%, 21% 100%);
     flex: none;
   }
-  h2 {
-    max-width: 24ch;
-    font-size: clamp(26px, 3.2vw, 34px);
-    line-height: 1.2;
+
+  .work { padding: 0; list-style: none; display: grid; gap: 28px; }
+  .work h3 { font-size: 20px; line-height: 1.35; font-weight: 600; }
+  .work p { margin-top: 4px; color: var(--muted); }
+
+  .nowrap { white-space: nowrap; }
+
+  .mail {
+    color: inherit;
+    font-size: clamp(22px, 4vw, 28px);
     font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .intro { max-width: 60ch; margin-top: 18px; color: var(--muted); }
-
-  /* Services */
-  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-  @media (max-width: 760px) { .services { grid-template-columns: minmax(0, 1fr); } }
-  .service { padding: 32px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
-  @media (max-width: 480px) { .service { padding: 24px; } }
-  .service .num { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent-text); }
-  .service h3 { margin-top: 10px; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
-  .service p { margin-top: 12px; color: var(--muted); }
-  .service ul { margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--rule); list-style: none; display: grid; gap: 10px; font-size: 15px; }
-  .service li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; align-items: baseline; }
-  .service li::before { content: ""; width: 6px; height: 6px; background: var(--signal); transform: translateY(-2px); }
-
-  /* Who it's for */
-  .fit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; padding: 0; list-style: none; }
-  @media (max-width: 860px) { .fit { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-  .fit li { padding-top: 20px; border-top: 2px solid var(--signal); }
-  .fit h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
-  .fit p { margin-top: 8px; color: var(--muted); font-size: 16px; }
-
-  /* About */
-  .about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); margin-top: 40px; }
-  @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); } }
-  .about .story { display: grid; gap: 18px; max-width: 62ch; }
-  .facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); align-self: start; }
-  .facts li { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-  .facts .k { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .facts .v { font-size: 16px; }
-
-  /* Contact */
-  .contact { padding-bottom: clamp(80px, 11vw, 128px); }
-  .contact .mail {
-    display: inline-block;
-    margin-top: 32px;
-    font-size: clamp(24px, 4.4vw, 44px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    border-bottom: 3px solid var(--signal);
-    padding-bottom: 4px;
-    overflow-wrap: anywhere;
+    border-bottom: 2px solid var(--signal);
+    padding-bottom: 2px;
   }
-  .contact .mail:hover { color: var(--accent-text); }
+  .mail:hover { color: var(--accent-text); }
+  .mail:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 2px; }
+  .where { margin-top: 14px; color: var(--muted); }
 
-  .site-footer { border-top: 1px solid var(--rule); padding: 28px 0 36px; font-size: 14px; color: var(--muted); }
-  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-
-  a:focus-visible, .button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+  footer {
+    margin-top: clamp(96px, 14vw, 144px);
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="PLCED.IO home">
+<main>
+  <header>
+    <h1>
       <picture>
-        <source srcset="/brand/plced-wordmark-reversed.svg" media="(prefers-color-scheme: dark)">
-        <img src="/brand/plced-wordmark.svg" alt="PLCED.IO" width="132" height="16">
+        <source srcset="brand/plced-wordmark-reversed.svg" media="(prefers-color-scheme: dark)">
+        <img src="brand/plced-wordmark.svg" alt="PLCED.IO" width="480" height="57">
       </picture>
-    </a>
-    <nav aria-label="Sections">
-      <a class="section-link" href="#services">Services</a>
-      <a class="section-link" href="#who">Who it's for</a>
-      <a class="section-link" href="#about">About</a>
-      <a class="cta" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+    </h1>
+    <p class="lede">FPGA, firmware and systems engineering for space and defense startups.</p>
+  </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <h1>
-        <picture>
-          <source srcset="/brand/plced-wordmark-reversed.svg" media="(prefers-color-scheme: dark)">
-          <img src="/brand/plced-wordmark.svg" alt="PLCED.IO" width="560" height="67">
-        </picture>
-      </h1>
-      <p class="lede">FPGA, firmware and systems engineering for space and defense startups.</p>
-      <p class="sub">PLCED.IO is a small engineering consultancy. I help teams get the hardware, the firmware and the software around it working together, end to end.</p>
-      <div class="actions">
-        <a class="button" href="mailto:ricky@plced.io">
-          Get in touch
-          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <span class="where">Dallas, Texas area</span>
-      </div>
-    </div>
+  <section aria-labelledby="work-title">
+    <h2 id="work-title">What I do</h2>
+    <ul class="work">
+      <li>
+        <h3>FPGA and firmware</h3>
+        <p>FPGA design and verification, embedded firmware, and board <span class="nowrap">bring-up</span>.</p>
+      </li>
+      <li>
+        <h3>Networking and systems</h3>
+        <p>High-speed networking, kernel-bypass data paths, and <span class="nowrap">hardware-software</span> integration.</p>
+      </li>
+    </ul>
   </section>
 
-  <section class="block" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <p class="eyebrow">Services</p>
-      <h2 id="services-title">Two kinds of work, usually on the same project.</h2>
-      <p class="intro">Most of the hard problems I've worked on sit where the board meets the software. I do both sides, so the handoff between them isn't where things break.</p>
-      <div class="services">
-        <article class="service">
-          <p class="num">01</p>
-          <h3>FPGA and firmware</h3>
-          <p>High-reliability FPGA design from architecture through RTL and verification, plus the embedded firmware that runs next to it. Tested on real hardware, not just in simulation.</p>
-          <ul>
-            <li>FPGA architecture and RTL in VHDL, Verilog and SystemVerilog</li>
-            <li>Verification with UVM, cocotb and HDL co-simulation</li>
-            <li>High-speed interfaces: PCIe, Ethernet, JESD204, multi-gigabit transceivers</li>
-            <li>Embedded firmware, boot and flash, SPI and QSPI</li>
-            <li>Board bring-up and lab test</li>
-          </ul>
-        </article>
-        <article class="service">
-          <p class="num">02</p>
-          <h3>Networking and systems</h3>
-          <p>Getting data off the hardware and moving it fast. High-speed networking, kernel-bypass data paths, and the systems software that ties hardware and software together.</p>
-          <ul>
-            <li>High-speed networking and Ethernet data paths</li>
-            <li>Kernel bypass with DPDK, AF_XDP, eBPF/XDP and RDMA</li>
-            <li>Linux systems software in C, C++, Rust and Go</li>
-            <li>Performance tuning and profiling down to the NIC</li>
-            <li>Hardware-software integration and test</li>
-          </ul>
-        </article>
-      </div>
-    </div>
+  <section aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>I'm Ricky Tran. I started my career designing high-reliability FPGAs for aerospace and defense programs, then moved into software to build fast networking and lead an engineering team. I've always looked for work where I can do both, and PLCED.IO is where I do that for teams building hard things.</p>
   </section>
 
-  <section class="block" id="who" aria-labelledby="who-title">
-    <div class="wrap">
-      <p class="eyebrow">Who it's for</p>
-      <h2 id="who-title">Small-satellite, space and defense startups.</h2>
-      <p class="intro">Teams that need FPGA, firmware and systems work done well, without building a full in-house team for it yet.</p>
-      <ul class="fit">
-        <li>
-          <h3>A board that needs an FPGA or firmware owner</h3>
-          <p>A payload, radio or processing board with a schedule that can't wait for a full-time hire.</p>
-        </li>
-        <li>
-          <h3>A data path that has to keep up</h3>
-          <p>The hardware works on the bench, but getting data through the rest of the system at rate is the hard part.</p>
-        </li>
-        <li>
-          <h3>An integration stuck between teams</h3>
-          <p>Someone who can sit between hardware and software, find the real problem, and make it work end to end.</p>
-        </li>
-      </ul>
-    </div>
+  <section aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <a class="mail" href="mailto:ricky@plced.io">ricky@plced.io</a>
+    <p class="where">Dallas, Texas</p>
   </section>
 
-  <section class="block" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h2 id="about-title">Hi, I'm Ricky Tran.</h2>
-      <div class="about">
-        <div class="story">
-          <p>I started my career designing high-reliability FPGAs for aerospace and defense programs at L3Harris, including avionics and a small-satellite modulator. What I loved about it was writing code and seeing the result tangibly, on real hardware.</p>
-          <p>From there I moved into software, and the work that gave me that same feeling was networking: kernel-bypass data paths, Linux systems, and cloud infrastructure. Most recently I was head of engineering at a networking startup, still writing code while leading the team.</p>
-          <p>I've spent my whole career looking for work where I can do both hardware and software. PLCED.IO is where I get to do that for teams building hard things.</p>
-        </div>
-        <ul class="facts">
-          <li><span class="k">Background</span><span class="v">FPGA, firmware, networking, systems</span></li>
-          <li><span class="k">Education</span><span class="v">B.S. Computer Engineering, University of Florida</span></li>
-          <li><span class="k">Recognition</span><span class="v">L3Harris Technology Innovation Award, 2021</span></li>
-          <li><span class="k">Clearance</span><span class="v">Former TS/SCI</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="block contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Tell me what you're building and where it's stuck.</h2>
-      <p class="intro">Email is the best way to reach me. I'm based in the Dallas, Texas area.</p>
-      <a class="mail" href="mailto:ricky@plced.io">ricky@plced.io</a>
-    </div>
-  </section>
+  <footer>PLCED.IO LLC</footer>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>PLCED.IO LLC</span>
-    <span>Dallas, Texas</span>
-  </div>
-</footer>
 </body>
 </html>
